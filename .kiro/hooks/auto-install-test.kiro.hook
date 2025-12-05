@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "name": "Auto Install & Test",
+  "description": "Automatically installs dependencies and runs tests when TypeScript, Python, or other code files are edited. For Python projects, installs requirements.txt in a virtual environment.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.js",
+      "**/*.jsx",
+      "**/*.py",
+      "**/package.json",
+      "**/requirements.txt",
+      "**/pyproject.toml",
+      "**/Cargo.toml",
+      "**/go.mod"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A code file or dependency file has been modified. Please analyze the project type and:\n\n1. For TypeScript/JavaScript projects: Check if dependencies need to be installed (npm install, pnpm install, or yarn install based on lock files), then run tests if test scripts exist\n2. For Python projects: Check if a virtual environment exists, create one if needed, install requirements.txt in the venv, then run tests (pytest, unittest, etc.)\n3. For other languages (Rust, Go, etc.): Install dependencies and run tests using the appropriate package manager and test runner\n\nExecute the appropriate commands automatically based on the project structure and modified files."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "hauntforge-monorepo",
+  "version": "0.1.0",
+  "description": "HauntForge - Minimalist universal application skeleton",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:core": "node scripts/build.js core",
+    "build:shadow-realms": "node scripts/build.js shadow-realms",
+    "build:medivault": "node scripts/build.js medivault",
+    "demo": "node demo.js",
+    "demo:game": "node examples/shadow-realms/dist/index.js",
+    "demo:medical": "node examples/medivault/dist/index.js",
+    "demo:ui": "node demo-ui/server.js",
+    "test": "npm run test --workspaces",
+    "test:core": "npm run test -w @hauntforge/core",
+    "typecheck": "npm run typecheck --workspaces"
+  },
+  "keywords": [
+    "framework",
+    "skeleton",
+    "minimal",
+    "typescript"
+  ],
+  "author": "HectorTa1989",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/jest": "^29.5.11",
+    "@types/node": "^20.10.6",
+    "esbuild": "^0.19.11",
+    "fast-check": "^3.15.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.1",
+    "typescript": "^5.3.3"
+  }
+}

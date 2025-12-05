@@ -1,0 +1,26 @@
+{
+  "name": "medivault",
+  "version": "0.1.0",
+  "description": "MediVault - HIPAA-compliant medical records system built with HauntForge",
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "node ../../scripts/build.js medivault",
+    "dev": "node --watch ./dist/index.js",
+    "start": "node ./dist/index.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "medical",
+    "hipaa",
+    "healthcare"
+  ],
+  "author": "HectorTa1989",
+  "license": "MIT",
+  "dependencies": {
+    "@hauntforge/core": "*",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {}
+}

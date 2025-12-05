@@ -1,0 +1,30 @@
+{
+  "name": "@hauntforge/core",
+  "version": "0.1.0",
+  "description": "HauntForge - Minimalist universal application skeleton",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build.js core",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --run",
+    "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "framework",
+    "skeleton",
+    "minimal",
+    "typescript"
+  ],
+  "author": "HectorTa1989",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}

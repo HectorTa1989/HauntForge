@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HauntForge - Universal Application Skeleton</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">👻</span>
+                <h1>HauntForge</h1>
+            </div>
+            <p class="tagline">One Skeleton. Infinite Possibilities.</p>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-value">337</span>
+                    <span class="stat-label">Lines of Code</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">0</span>
+                    <span class="stat-label">Dependencies</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">2,200+</span>
+                    <span class="stat-label">Test Cases</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Demo Cards -->
+        <div class="demos">
+            <!-- Shadow Realms Card -->
+            <div class="demo-card game-card">
+                <div class="card-header">
+                    <span class="card-icon">🎮</span>
+                    <h2>Shadow Realms</h2>
+                    <span class="badge">Live Game Demo</span>
+                </div>
+                <p class="card-description">
+                    Play the dungeon crawler! Use arrow keys to move, click enemies to attack.
+                </p>
+                <button class="btn btn-primary" onclick="startGameDemo()">
+                    <span class="btn-icon">▶</span>
+                    Start Game
+                </button>
+                <div id="game-container" class="game-container hidden">
+                    <div class="game-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Player:</span>
+                            <span id="player-name">DarkKnight</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Health:</span>
+                            <div class="health-bar">
+                                <div id="player-health" class="health-fill"></div>
+                            </div>
+                            <span id="health-text">100/100</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Score:</span>
+                            <span id="game-score">0</span>
+                        </div>
+                    </div>
+                    <canvas id="game-canvas" width="600" height="400"></canvas>
+                    <div class="game-controls">
+                        <p>🎮 Use Arrow Keys to Move | Click Enemies to Attack</p>
+                    </div>
+                    <div id="game-events" class="event-log"></div>
+                </div>
+            </div>
+
+            <!-- MediVault Card -->
+            <div class="demo-card medical-card">
+                <div class="card-header">
+                    <span class="card-icon">🏥</span>
+                    <h2>MediVault</h2>
+                    <span class="badge badge-medical">Interactive Demo</span>
+                </div>
+                <p class="card-description">
+                    Manage patient records with role-based access control and audit logging.
+                </p>
+                <button class="btn btn-secondary" onclick="startMedicalDemo()">
+                    <span class="btn-icon">▶</span>
+                    Start Demo
+                </button>
+                <div id="medical-container" class="medical-container hidden">
+                    <div class="role-selector">
+                        <label>Current Role:</label>
+                        <select id="role-select" onchange="switchRole()">
+                            <option value="doctor">👨‍⚕️ Doctor (Full Access)</option>
+                            <option value="nurse">👩‍⚕️ Nurse (Read Only)</option>
+                            <option value="guest">👤 Guest (No Access)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="medical-actions">
+                        <button class="action-btn" onclick="createPatient()">➕ Create Patient</button>
+                        <button class="action-btn" onclick="viewPatient()">👁️ View Patient</button>
+                        <button class="action-btn" onclick="updatePatient()">✏️ Update Record</button>
+                        <button class="action-btn" onclick="viewAuditLog()">📋 View Audit Log</button>
+                    </div>
+
+                    <div class="medical-display">
+                        <div class="patients-panel">
+                            <h3>Patient Records</h3>
+                            <div id="patients-list"></div>
+                        </div>
+                        <div class="audit-panel">
+                            <h3>Audit Trail</h3>
+                            <div id="audit-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Architecture Section -->
+        <div class="architecture">
+            <h2>Core Architecture</h2>
+            <div class="arch-grid">
+                <div class="arch-item">
+                    <div class="arch-icon">🔀</div>
+                    <h3>Router</h3>
+                    <p>40 lines</p>
+                </div>
+                <div class="arch-item">
+                    <div class="arch-icon">📦</div>
+                    <h3>State</h3>
+                    <p>60 lines</p>
+                </div>
+                <div class="arch-item">
+                    <div class="arch-icon">📡</div>
+                    <h3>Events</h3>
+                    <p>45 lines</p>
+                </div>
+                <div class="arch-item">
+                    <div class="arch-icon">💾</div>
+                    <h3>Storage</h3>
+                    <p>55 lines</p>
+                </div>
+                <div class="arch-item">
+                    <div class="arch-icon">📝</div>
+                    <h3>Logger</h3>
+                    <p>35 lines</p>
+                </div>
+                <div class="arch-item">
+                    <div class="arch-icon">⚠️</div>
+                    <h3>Errors</h3>
+                    <p>40 lines</p>
+                </div>
+                <div class="arch-item">
+                    <div class="arch-icon">🔌</div>
+                    <h3>Plugins</h3>
+                    <p>16 lines</p>
+                </div>
+                <div class="arch-item">
+                    <div class="arch-icon">🚀</div>
+                    <h3>App</h3>
+                    <p>46 lines</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with ❤️ by HectorTa1989 | MIT License</p>
+            <div class="links">
+                <a href="https://github.com/HectorTa1989/HauntForge" target="_blank">GitHub</a>
+                <a href="DEMO.md">Documentation</a>
+                <a href="QUICKSTART.md">Quick Start</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+    <script src="medical.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

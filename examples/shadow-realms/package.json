@@ -1,0 +1,26 @@
+{
+  "name": "shadow-realms",
+  "version": "0.1.0",
+  "description": "Shadow Realms - Real-time multiplayer game built with HauntForge",
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "node ../../scripts/build.js shadow-realms",
+    "dev": "node --watch ./dist/index.js",
+    "start": "node ./dist/index.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "game",
+    "multiplayer",
+    "websocket"
+  ],
+  "author": "HectorTa1989",
+  "license": "MIT",
+  "dependencies": {
+    "@hauntforge/core": "*",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {}
+}
